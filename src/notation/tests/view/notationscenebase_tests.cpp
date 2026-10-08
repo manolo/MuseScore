@@ -196,6 +196,7 @@ protected:
 
         m_configuration = std::make_shared<NiceMock<NotationConfigurationMock> >();
         ON_CALL(*m_configuration, isAutomaticallyPanEnabled()).WillByDefault(Return(true));
+        ON_CALL(*m_configuration, isPlaybackCursorVisible()).WillByDefault(Return(true));
         modularity::globalIoc()->registerExport<INotationConfiguration>(TEST_MODULE, m_configuration);
 
         m_iocCtx = std::make_shared<modularity::Context>(TEST_CONTEXT_ID);

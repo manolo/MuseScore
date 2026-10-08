@@ -79,6 +79,10 @@ void PlaybackCommandsState::init()
         updateCommandStates({ TogglePanCommand::id });
     });
 
+    commandsController()->isPlaybackCursorVisibleChanged().onNotify(this, [this]() {
+        updateCommandStates({ TogglePlaybackCursorCommand::id });
+    });
+
     commandsController()->isCountInEnabledChanged().onNotify(this, [this]() {
         updateCommandStates({ ToggleCountInCommand::id });
     });
@@ -109,6 +113,7 @@ void PlaybackCommandsState::deinit()
     commandsController()->isPlayRepeatsChanged().disconnect(this);
     commandsController()->isPlayChordSymbolsChanged().disconnect(this);
     commandsController()->isAutomaticallyPanEnabledChanged().disconnect(this);
+    commandsController()->isPlaybackCursorVisibleChanged().disconnect(this);
     commandsController()->isCountInEnabledChanged().disconnect(this);
 }
 
@@ -158,6 +163,8 @@ CommandState PlaybackCommandsState::commandState(const Command& command) const
         return CommandState(true, commandsController()->playNotesWhenEditing());
     } else if (command == TogglePanCommand::id) {
         return CommandState(true, commandsController()->isAutomaticallyPanEnabled());
+    } else if (command == TogglePlaybackCursorCommand::id) {
+        return CommandState(true, commandsController()->isPlaybackCursorVisible());
     } else if (command == ToggleCountInCommand::id) {
         return CommandState(true, commandsController()->isCountInEnabled());
     } else if (command == ClearOnlineSoundsCacheCommand::id) {

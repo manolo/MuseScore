@@ -52,6 +52,7 @@ static const std::vector<CommandInfo>& s_commandInfos()
         makeCommandInfo<ToggleChordSymbolsCommand>(),
         makeCommandInfo<ToggleHearPlaybackWhenEditingCommand>(),
         makeCommandInfo<TogglePanCommand>(),
+        makeCommandInfo<TogglePlaybackCursorCommand>(),
         makeCommandInfo<ToggleCountInCommand>(),
         makeCommandInfo<ClearOnlineSoundsCacheCommand>(),
         makeCommandInfo<ProcessOnlineSoundsCommand>(),

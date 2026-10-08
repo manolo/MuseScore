@@ -52,6 +52,7 @@ void PlaybackCommandsController::init()
     registerCommand<ToggleChordSymbolsCommand>(&IPlaybackController::togglePlayChordSymbols);
     registerCommand<ToggleHearPlaybackWhenEditingCommand>(&IPlaybackController::toggleHearPlaybackWhenEditing);
     registerCommand<TogglePanCommand>(&IPlaybackController::toggleAutomaticallyPan);
+    registerCommand<TogglePlaybackCursorCommand>(&IPlaybackController::togglePlaybackCursor);
     registerCommand<ToggleCountInCommand>(&IPlaybackController::toggleCountIn);
     registerCommand<OpenPlaybackSetupCommand>(&PlaybackCommandsController::showPlaybackSetup);
     registerCommand<ReloadPlaybackCacheCommand>(&IPlaybackController::reloadPlaybackCache);
@@ -224,6 +225,16 @@ bool PlaybackCommandsController::isAutomaticallyPanEnabled() const
 muse::async::Notification PlaybackCommandsController::isAutomaticallyPanEnabledChanged() const
 {
     return notationConfiguration()->isAutomaticallyPanEnabledChanged();
+}
+
+bool PlaybackCommandsController::isPlaybackCursorVisible() const
+{
+    return notationConfiguration()->isPlaybackCursorVisible();
+}
+
+muse::async::Notification PlaybackCommandsController::isPlaybackCursorVisibleChanged() const
+{
+    return notationConfiguration()->isPlaybackCursorVisibleChanged();
 }
 
 bool PlaybackCommandsController::isCountInEnabled() const

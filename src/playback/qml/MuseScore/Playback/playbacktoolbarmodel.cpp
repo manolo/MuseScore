@@ -122,6 +122,7 @@ void PlaybackToolBarModel::updateActions()
         makeMenuItem(ToggleChordSymbolsCommand::id),
         makeMenuItem(ToggleHearPlaybackWhenEditingCommand::id),
         makeMenuItem(TogglePanCommand::id),
+        makeMenuItem(TogglePlaybackCursorCommand::id),
         makeMenuItem(ToggleCountInCommand::id),
     };
 
