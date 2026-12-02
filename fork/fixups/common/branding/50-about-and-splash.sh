@@ -213,7 +213,7 @@ s = s2
 
 anchor = re.search(
     r'( *)StyledTextLabel \{\n\s*anchors\.horizontalCenter: parent\.horizontalCenter\n'
-    r'\s*text: qsTrc\("appshell/about", "Version:"\)[^\n]*\n[^\n]*\n\s*\}\n', s)
+    r'\s*text: qsTrc\("appshell/about", "Version:[^"]*"\)[^\n]*\n[^\n]*\n\s*\}\n', s)
 if not anchor:
     print("   cannot find the version label in the about dialog", file=sys.stderr)
     sys.exit(1)
