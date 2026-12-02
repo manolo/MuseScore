@@ -55,7 +55,8 @@ for item in re.split(r'\n  - ', '\n' + m.group(1)):
         return g.group(1).strip().strip("'\"") if g else ''
     print('|'.join([f('name'), f('kind'), f('repo'), f('ref'), f('path'),
                     f('dest'), f('asset'), f('unpack'), f('license'),
-                    asset('macos'), asset('windows'), asset('linux_x86_64')]))
+                    asset('macos'), asset('windows'), asset('linux_x86_64'),
+                    asset('linux_aarch64')]))
 PY
 }
 
@@ -86,7 +87,7 @@ place_dir() {
     return 0
 }
 
-while IFS='|' read -r name kind repo ref path dest asset unpack license mac win lin; do
+while IFS='|' read -r name kind repo ref path dest asset unpack license mac win lin linarm; do
     [ -n "$name" ] || continue
 
     case "$kind" in
@@ -157,7 +158,7 @@ while IFS='|' read -r name kind repo ref path dest asset unpack license mac win 
         fi
 
         # One asset per platform, each unpacked beside the others
-        for pair in "macos:$mac" "windows:$win" "linux_x86_64:$lin"; do
+        for pair in "macos:$mac" "windows:$win" "linux_x86_64:$lin" "linux_aarch64:$linarm"; do
             platform="${pair%%:*}"
             pattern="${pair#*:}"
             [ -n "$pattern" ] || continue

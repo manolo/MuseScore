@@ -46,12 +46,12 @@ extras:
     repo: manolo/vst-plectro
     license: MIT
     # One asset per platform. macOS and Windows unpack from a zip, Linux from
-    # a tarball. There is no arm64 Linux build, so that AppImage ships without
-    # the plugin and the README says so.
+    # a tarball.
     assets:
       macos: 'Plectro-*-macOS-universal-VST3.zip'
       windows: 'Plectro-*-Windows-x64-VST3.zip'
       linux_x86_64: 'Plectro-*-Linux-x86_64-VST3.tar.gz'
+      linux_aarch64: 'Plectro-*-Linux-arm64-VST3.tar.gz'
     dest: share/vst3
 
   - name: Lyrics and Chords Extractor

@@ -22,9 +22,8 @@
 #   Windows  VST3 beside the executable    module_win32.cpp
 #   Linux    vst3 beside the executable    module_linux.cpp
 #
-# Each rule is guarded by EXISTS so a platform with no published build, today
-# Linux on arm64, simply ships without the plugin instead of failing to
-# install.
+# Each rule is guarded by EXISTS so a platform with no published build simply
+# ships without the plugin instead of failing to install.
 #
 # Idempotent: silent once applied, loud if either file stops looking like this.
 
@@ -109,8 +108,7 @@ block = '''
 # folders the Steinberg SDK already scans, so the plugin is found without the
 # user installing anything.
 #
-# Guarded by EXISTS because not every platform has a published build. Linux on
-# arm64 has none today and ships without it.
+# Guarded by EXISTS because not every platform may have a published build.
 if (APPLE)
     set(PLECTRA_VST3 "${CMAKE_CURRENT_SOURCE_DIR}/vst3/macos")
     # A sibling of Resources inside the bundle, derived from wherever the
@@ -124,6 +122,9 @@ elseif (WIN32)
     set(PLECTRA_VST3_DEST "bin/VST3")
 elseif (UNIX AND CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
     set(PLECTRA_VST3 "${CMAKE_CURRENT_SOURCE_DIR}/vst3/linux_x86_64")
+    set(PLECTRA_VST3_DEST "bin/vst3")
+elseif (UNIX AND CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
+    set(PLECTRA_VST3 "${CMAKE_CURRENT_SOURCE_DIR}/vst3/linux_aarch64")
     set(PLECTRA_VST3_DEST "bin/vst3")
 endif ()
 
