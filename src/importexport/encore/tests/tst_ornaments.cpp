@@ -1314,7 +1314,7 @@ TEST_F(Tst_Ornaments, fermata_below_kept_on_non_tuplet_suppressed_on_tuplet)
         for (EngravingItem* e : s->annotations()) {
             if (e && e->isFermata()) {
                 ++fermataCount;
-                sym = toFermata(e)->symId();
+                sym = Fermata::symIdForFermataType(toFermata(e)->fermataType(), toFermata(e)->placeAbove());
             }
         }
     }

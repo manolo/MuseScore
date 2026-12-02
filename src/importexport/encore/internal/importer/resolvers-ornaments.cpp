@@ -167,7 +167,7 @@ static void resolveMarkers(MasterScore* score,
 static bool segmentHasFermata(const Segment* seg, SymId symId)
 {
     for (EngravingItem* e : seg->annotations()) {
-        if (e->isFermata() && toFermata(e)->symId() == symId) {
+        if (e->isFermata() && Fermata::symIdForFermataType(toFermata(e)->fermataType(), toFermata(e)->placeAbove()) == symId) {
             return true;
         }
     }
@@ -203,7 +203,7 @@ static void resolveFermatas(MasterScore* score,
                               || pf.symId == SymId::fermataLongBelow);
         Fermata* fermata = Factory::createFermata(seg);
         fermata->setTrack(pf.track);
-        fermata->setSymId(pf.symId);
+        fermata->setFermataType(Fermata::fermataTypeFromSymId(pf.symId));
         fermata->setPlacement(isBelow ? PlacementV::BELOW : PlacementV::ABOVE);
         fermata->setPropertyFlags(Pid::PLACEMENT, PropertyFlags::UNSTYLED);
         seg->add(fermata);
