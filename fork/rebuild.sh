@@ -328,9 +328,27 @@ run_fixups() {
 # ever sweep into a commit. So the untracked files present before the fixups
 # run are photographed here, and staging takes only tracked edits plus files
 # that were not in that photograph.
+#
+# A file the previous tip of a brand tracked is the fork's own output, branding
+# art or a bundled extra, and the fixups produce it again. Left behind untracked
+# by an aborted run it would land in the photograph and be dropped from the
+# commit, which once shipped a line whose CI could not find its own icon. So
+# those go first and the fixups recreate them.
 PRISTINE_UNTRACKED="$(mktemp)"
 trap 'rm -f "$PRISTINE_UNTRACKED"' EXIT
 if [ "$DRY_RUN" = 0 ]; then
+    STALE=0
+    while IFS= read -r f; do
+        rm -f "$REPO/$f"
+        STALE=$((STALE + 1))
+    done < <(
+        for brand in "${BRANDS[@]}"; do
+            g rev-parse --verify --quiet "$LINE-$brand" >/dev/null || continue
+            g ls-tree -r --name-only "$LINE-$brand"
+        done | sort -u | comm -12 - <(g ls-files --others --exclude-standard | sort)
+    )
+    [ "$STALE" = 0 ] || say "   removed $STALE untracked file(s) the previous tip owned; the fixups recreate them"
+
     g ls-files --others --exclude-standard | sort > "$PRISTINE_UNTRACKED"
     IGNORED=$(wc -l < "$PRISTINE_UNTRACKED" | tr -d ' ')
     # Said out loud rather than assumed. A file a fixup owns, left behind
