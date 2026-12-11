@@ -183,6 +183,14 @@ components:
       so it is fetched by number from upstream rather than adding a remote for
       every contributor whose work I want in a build. Two files, plugin API only.
 
+  - name: plugin api replaceInstrument transposition
+    pr: 36013
+    ref: fix-api-replaceinstrument-transposition
+    note: >
+      musescore/MuseScore#36012: replaceInstrument() from a plugin left the old
+      instrument's written key and note spelling, so a transposing part
+      converted to a non-transposing one played at the written pitch.
+
   - name: 5.0 ports and fork features
     ref: fork/5.0-ports
     local: true
