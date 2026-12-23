@@ -205,12 +205,18 @@ if [ -n "$FRAMEWORK_REPO" ] && [ "$(manifest_scalar framework)" != "none" ]; the
     run git -C "$REPO/muse" fetch origin --quiet || true
     run git -C "$REPO/muse" fetch manolo --quiet || true
     run git -C "$REPO/muse" checkout --quiet -B "$FRAMEWORK_BRANCH" "$PIN"
+    # The submodule has its own config, so it needs rerere switched on too
+    run git -C "$REPO/muse" config rerere.enabled true
+    run git -C "$REPO/muse" config rerere.autoupdate true
     while IFS='|' read -r ref name; do
         [ -n "$ref" ] || continue
         printf '   merge %-44s ' "$name"
         if [ "$DRY_RUN" = 1 ]; then echo "(dry run)"; continue; fi
         if git -C "$REPO/muse" merge --no-edit --quiet "$ref" >/dev/null 2>&1; then
             echo "ok"
+        elif [ -z "$(git -C "$REPO/muse" diff --name-only --diff-filter=U)" ]; then
+            git -C "$REPO/muse" commit --no-edit --quiet
+            echo "ok (rerere)"
         else
             echo "CONFLICT"
             git -C "$REPO/muse" diff --name-only --diff-filter=U | sed 's/^/        /'
