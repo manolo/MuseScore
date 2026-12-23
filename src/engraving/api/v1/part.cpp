@@ -139,25 +139,27 @@ Fraction* Part::tickOfCurrentHarpDiagram(Fraction* tick)
 
 MixerChannel* Part::mixerChannel()
 {
-    if (m_mixerChannel) {
-        return m_mixerChannel;
-    }
-
     if (!part()) {
-        return nullptr;
+        return m_mixerChannel;
     }
 
     // Keyed by part rather than by instrument, which can change under the part
     const mu::engraving::ID partId = part()->id();
-    if (MixerChannel::s_mixerChannelCache.contains(partId)) {
-        m_mixerChannel = MixerChannel::s_mixerChannelCache.value(partId);
-        return m_mixerChannel;
-    }
-
     mu::engraving::InstrumentTrackId trackId;
     trackId.partId = partId;
     if (const mu::engraving::Instrument* instrument = part()->instrument()) {
         trackId.instrumentId = instrument->id();
+    }
+
+    if (m_mixerChannel) {
+        m_mixerChannel->setInstrumentTrackId(trackId);
+        return m_mixerChannel;
+    }
+
+    if (MixerChannel::s_mixerChannelCache.contains(partId)) {
+        m_mixerChannel = MixerChannel::s_mixerChannelCache.value(partId);
+        m_mixerChannel->setInstrumentTrackId(trackId);
+        return m_mixerChannel;
     }
 
     // Owned by the cache, not by this wrapper, so it survives the plugin closing

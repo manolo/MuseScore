@@ -101,6 +101,9 @@ public:
                  QObject* parent = nullptr);
     ~MixerChannel() override;
 
+    // Points the channel at the part's current instrument, after replaceInstrument()
+    void setInstrumentTrackId(const mu::engraving::InstrumentTrackId& trackId);
+
     // Instances outlive the Part wrappers that hand them out, so a plugin that
     // runs again finds the values it left behind. Keyed by part.
     static QMap<mu::engraving::ID, MixerChannel*> s_mixerChannelCache;

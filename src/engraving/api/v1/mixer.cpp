@@ -113,6 +113,19 @@ TrackId MixerChannel::audioTrackId() const
     return it != map.end() ? it->second : INVALID_TRACK_ID;
 }
 
+void MixerChannel::setInstrumentTrackId(const mu::engraving::InstrumentTrackId& trackId)
+{
+    if (trackId == m_trackId) {
+        return;
+    }
+
+    m_trackId = trackId;
+    m_controlValid = false;
+    m_sourceValid = false;
+    invalidateSoundCache();
+    loadParams();
+}
+
 void MixerChannel::loadParams()
 {
     TrackId trackId = audioTrackId();
