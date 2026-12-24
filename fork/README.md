@@ -4,10 +4,10 @@ This branch holds no MuseScore source. It carries the definition of the integrat
 
 | Line | Base | What it is |
 |---|---|---|
-| `5.0` | `origin/main` | Today's upstream plus every open pull request of mine |
+| `4.8` | `origin/main` | Today's upstream plus every open pull request of mine |
 | `4.7` | `origin/4.7` | The 4.7 line plus ports that mostly never go upstream |
 
-A line is not a branch. Each one is built once and then stamped with every brand its manifest declares, one branch per brand: today that is one brand, so `5.0-plectrascore` and `4.7-plectrascore`. Where there are several they share their parent commit exactly, so they are the same build under different names, which is the only way comparing them means anything.
+A line is not a branch. Each one is built once and then stamped with every brand its manifest declares, one branch per brand: today that is one brand, so `4.8-plectrascore` and `4.7-plectrascore`. Where there are several they share their parent commit exactly, so they are the same build under different names, which is the only way comparing them means anything.
 
 The brand is `plectrascore`. `fork/brand/musemore/` holds one that is deliberately not built, and says why.
 
@@ -22,9 +22,9 @@ What made rebuilding painful before was re-resolving the same conflicts on every
 ## Rebuilding a line
 
 ```sh
-fork/rebuild.sh 5.0 --dry-run              # see what would happen
-fork/rebuild.sh 5.0
-fork/rebuild.sh 5.0 --brand plectrascore   # just the one
+fork/rebuild.sh 4.8 --dry-run              # see what would happen
+fork/rebuild.sh 4.8
+fork/rebuild.sh 4.8 --brand plectrascore   # just the one
 ```
 
 The script fetches, rebuilds the framework branch and pushes it, archives the previous tips as `archive/<line>-<brand>-pre-<date>`, rebuilds the integration from the base onto `<line>-integration`, applies the overlay, pins the framework, stamps each brand onto its own branch, and then checks the result. It stops on any conflict it cannot replay, tells you where, and picks up where it left off when you rerun.
@@ -41,7 +41,7 @@ Resolve it in the source worktree, `git add` and `git commit --no-edit`, then ru
 
 ## Why the framework branch has to be pushed
 
-`5.0` pins a `muse` commit that is upstream's main plus my own framework pull requests. That commit does not exist in `musescore/muse_framework`, so CI cannot fetch it from the pin alone.
+`4.8` pins a `muse` commit that is upstream's main plus my own framework pull requests. That commit does not exist in `musescore/muse_framework`, so CI cannot fetch it from the pin alone.
 
 The upstream reusable workflows solve this themselves: `build_macos.yml`, `build_linux.yml` and `build_windows.yml` accept `framework_repo` and `framework_ref` and check the framework out over `muse/`. The fork workflow passes my fork and the rebuilt branch, so `.gitmodules` is never touched and `check_submodules.yml` has nothing to complain about.
 
@@ -88,8 +88,8 @@ release differs only in being tagged and published.
 Releases are cut by pushing a tag:
 
 ```sh
-git tag release-5.0.0-$(date +%Y%m%d) 5.0-plectrascore
-git push manolo release-5.0.0-$(date +%Y%m%d)
+git tag release-4.8.0-$(date +%Y%m%d) 4.8-plectrascore
+git push manolo release-4.8.0-$(date +%Y%m%d)
 ```
 
 That builds the three platforms and publishes a GitHub release on the fork,

@@ -13,7 +13,7 @@
 # signing it never checks whether the secret is empty. That one job failing
 # takes the whole fork build down with it.
 #
-# The 5.0 line tests the input itself. This applies the same shape here, so
+# The 4.8 line tests the input itself. This applies the same shape here, so
 # passing platforms: windows_x64 skips the portable and leaves the x64 build,
 # which is the one that produces the installer.
 #

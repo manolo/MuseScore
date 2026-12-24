@@ -142,7 +142,7 @@ block = '''    // The name, what this build is for, and what it is based on. The
 s = s.replace(anchor, block + anchor, 1)
 
 # 4.7 draws its message with a plain QFont and includes neither of these;
-# 5.0 already has QFontDatabase. Add whichever is missing.
+# 4.8 already has QFontDatabase. Add whichever is missing.
 for header in ("QFontDatabase", "QPixmap"):
     if "#include <%s>" % header not in s:
         s = s.replace("#include <QPainter>", "#include <QPainter>\n#include <%s>" % header, 1)
@@ -246,18 +246,24 @@ fi
 # The dialog title lives in QML, but what people actually click is an action
 # title in C++. Changing only the QML leaves the menu still saying About
 # MuseScore Studio, which looks exactly like nothing changed at all.
+# It has moved more than once, so look in every place it has lived and fail
+# only when none of them names it.
+found=0
 for f in src/appshell/internal/applicationuiactions.cpp \
-         src/appshell/internal/appshellcommandsregister.cpp; do
+         src/appshell/internal/appshellcommandsregister.cpp \
+         src/appshell/appshellcommands.h; do
     [ -f "$f" ] || continue
-    grep -q "About $APP_NAME" "$f" && continue
-    if ! grep -q 'About MuseScore Studio' "$f"; then
-        echo "   $f no longer names the about action; read it and update this fixup" >&2
-        exit 1
-    fi
+    if grep -q "About $APP_NAME" "$f"; then found=1; continue; fi
+    grep -q 'About MuseScore Studio' "$f" || continue
+    found=1
     n=$(grep -c 'About MuseScore Studio' "$f")
     sed -i '' "s/About MuseScore Studio/About $APP_NAME/g" "$f"
     echo "   about menu: $(basename "$f"), $n string(s)"
     changed=1
 done
+if [ "$found" = 0 ]; then
+    echo "   nothing names the about action any more; find it and update this fixup" >&2
+    exit 1
+fi
 
 [ "$changed" = 1 ] || echo "   nothing to do, already branded"

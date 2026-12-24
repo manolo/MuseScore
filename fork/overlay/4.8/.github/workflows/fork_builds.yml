@@ -1,6 +1,6 @@
-name: 'Fork: build 5.0'
+name: 'Fork: build 4.8'
 
-# Builds the 5.0 integration line on the fork and leaves the three platforms
+# Builds the 4.8 integration line on the fork and leaves the three platforms
 # as downloadable artifacts, so a build no longer has to be a local one.
 #
 # The framework comes from the fork, not from the pinned submodule: the pin
@@ -20,17 +20,17 @@ on:
     # integration commit, which every brand shares, so it can name none of
     # them individually anyway.
     branches:
-      - '5.0-*'
+      - '4.8-*'
   workflow_dispatch:
     inputs:
       framework_ref:
         description: 'muse_framework ref to build against'
         type: string
-        default: '5.0-framework'
+        default: '4.8-framework'
 
 env:
   FRAMEWORK_REPO: manolo/muse_framework
-  FRAMEWORK_REF: ${{ inputs.framework_ref || '5.0-framework' }}
+  FRAMEWORK_REF: ${{ inputs.framework_ref || '4.8-framework' }}
 
 # stable, as in fork_release.yml: every build is a release build, named and
 # stored like the installed app, without the Development suffix that devel adds
@@ -44,7 +44,7 @@ jobs:
       build_mode: stable
       publish: 'off'
       framework_repo: manolo/muse_framework
-      framework_ref: ${{ inputs.framework_ref || '5.0-framework' }}
+      framework_ref: ${{ inputs.framework_ref || '4.8-framework' }}
     secrets: inherit
 
   build_windows:
@@ -54,7 +54,7 @@ jobs:
       build_mode: stable
       publish: 'off'
       framework_repo: manolo/muse_framework
-      framework_ref: ${{ inputs.framework_ref || '5.0-framework' }}
+      framework_ref: ${{ inputs.framework_ref || '4.8-framework' }}
     secrets: inherit
 
   build_linux:
@@ -64,7 +64,7 @@ jobs:
       build_mode: stable
       publish: 'off'
       framework_repo: manolo/muse_framework
-      framework_ref: ${{ inputs.framework_ref || '5.0-framework' }}
+      framework_ref: ${{ inputs.framework_ref || '4.8-framework' }}
     secrets: inherit
 
   # The published macOS build is universal. Thinning it to arm64 makes the
@@ -106,13 +106,13 @@ jobs:
           # Ad-hoc signature, required after thinning; no Apple certificate needed
           codesign --force --deep --sign - "$NAME"
 
-          zip -qr --symlinks 5.0-mac-arm64.zip "$NAME"
+          zip -qr --symlinks 4.8-mac-arm64.zip "$NAME"
 
       - name: Upload arm64 zip
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: 5.0-mac-arm64-zip
-          path: 5.0-mac-arm64.zip
+          name: 4.8-mac-arm64-zip
+          path: 4.8-mac-arm64.zip
 
   package:
     needs: [build_mac, build_windows, build_linux, package_mac_arm64_zip]
@@ -139,7 +139,7 @@ jobs:
       - name: Download macOS arm64 zip
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: 5.0-mac-arm64-zip
+          name: 4.8-mac-arm64-zip
           path: ./raw/mac-arm64
 
       - name: Download Windows artifact
@@ -167,7 +167,7 @@ jobs:
 
           APP=$(sed -n 's/^set(MUSE_APP_NAME_HUMAN_READABLE[[:space:]]*"\([^"]*\)").*/\1/p' version.cmake | head -1)
           [ -n "$APP" ] || { echo "cannot read the app name from version.cmake" >&2; exit 1; }
-          echo "package=$APP-5.0" >> $GITHUB_OUTPUT
+          echo "package=$APP-4.8" >> $GITHUB_OUTPUT
 
           copy_one() {   # copy_one <dir> <find args...> -> out/<name>
             local dir="$1" out="$2"; shift 2
@@ -181,12 +181,12 @@ jobs:
             fi
           }
 
-          copy_one ./raw/mac       "$APP-5.0-${STAMP}-mac.dmg"           -name "*.dmg"
-          copy_one ./raw/mac-arm64 "$APP-5.0-${STAMP}-mac-arm64.zip"     -name "*.zip"
+          copy_one ./raw/mac       "$APP-4.8-${STAMP}-mac.dmg"           -name "*.dmg"
+          copy_one ./raw/mac-arm64 "$APP-4.8-${STAMP}-mac-arm64.zip"     -name "*.zip"
           # A stable build packages windows_x64 as an unsigned .msi; the .7z only
           # comes out of devel and nightly.
-          copy_one ./raw/win       "$APP-5.0-${STAMP}-win-x86_64.msi"    -name "*.msi"
-          copy_one ./raw/linux     "$APP-5.0-${STAMP}-linux-x86_64.AppImage" -name "*.AppImage" ! -name "*.zsync"
+          copy_one ./raw/win       "$APP-4.8-${STAMP}-win-x86_64.msi"    -name "*.msi"
+          copy_one ./raw/linux     "$APP-4.8-${STAMP}-linux-x86_64.AppImage" -name "*.AppImage" ! -name "*.zsync"
 
           echo ""
           echo "Package contents:"

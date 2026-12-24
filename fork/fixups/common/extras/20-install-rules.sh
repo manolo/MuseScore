@@ -47,7 +47,7 @@ path = sys.argv[1]
 s = open(path).read()
 
 # Do NOT write the destination from memory. The two lines name it with
-# different variables, MUSE_APP_INSTALL_RESOURCES_LOCATION on 5.0 and
+# different variables, MUSE_APP_INSTALL_RESOURCES_LOCATION on 4.8 and
 # Mscore_SHARE_NAME plus Mscore_INSTALL_NAME on 4.7, and one of them ends in a
 # slash while the other does not. Getting it wrong sends the install to /sound
 # at the root of the disk, which is exactly what happened. Copy the line that
@@ -94,7 +94,7 @@ if not anchor:
           "and update this fixup", file=sys.stderr)
     sys.exit(1)
 
-# Where the resources go, taken from the rule that is already there. 5.0 and
+# Where the resources go, taken from the rule that is already there. 4.8 and
 # 4.7 name this with different variables and only one of them ends in a
 # slash, so it is read rather than written from memory.
 res = re.search(r'^install \(DIRECTORY\n    plugins\n\s*DESTINATION (\S+)\s*$', s, re.M)

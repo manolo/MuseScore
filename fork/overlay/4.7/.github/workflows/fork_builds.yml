@@ -2,7 +2,7 @@ name: 'Fork: build 4.7'
 
 # Builds the 4.7 integration line on the fork.
 #
-# Deliberately not the same file as the 5.0 one. The reusable workflows on the
+# Deliberately not the same file as the 4.8 one. The reusable workflows on the
 # 4.7 line accept only build_mode, publish, sentry_project and build_number:
 # framework_repo and framework_ref do not exist there, and passing them would
 # fail the workflow at parse time. There is nothing to override anyway, since

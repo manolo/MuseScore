@@ -2,7 +2,7 @@
 
 ## Every commit on a line answers to something
 
-A commit on a line, `5.0` or `4.7`, is only ever one of two things:
+A commit on a line, `4.8` or `4.7`, is only ever one of two things:
 
 1. **Work that exists as a pull request.** It arrives by merging that pull request's branch, named in the manifest with its number. It is never typed into the line by hand: if it needs fixing, fix it on its own branch and rebuild.
 2. **A feature the fork needs and upstream will not take.** These live on their own branch, `fork/4.7-ports` for the 4.7 line, and enter as a manifest component like any other.
@@ -55,7 +55,7 @@ Publishing is avoided by passing `publish: 'off'`, which is what the fork workfl
 
 **Pull requests opened inside the fork** pull in the whole upstream matrix, `check_unit_tests`, `check_visual_tests`, codestyle, submodules and the three builds. On `4.7` both test workflows fail, for reasons belonging to that line rather than to the fork. If a line is not meant to pass the upstream suites, do not open a pull request for it inside the fork; push the branch and let `fork_builds.yml` do the work.
 
-**`check_submodules`** insists the pinned `muse` commit exists upstream. `5.0` pins a commit that lives only on the framework fork, so this check would fail. It only runs on `pull_request`, so pushing a line never triggers it, and the fork workflows sidestep the problem entirely by passing `framework_repo` and `framework_ref` instead of changing `.gitmodules`.
+**`check_submodules`** insists the pinned `muse` commit exists upstream. `4.8` pins a commit that lives only on the framework fork, so this check would fail. It only runs on `pull_request`, so pushing a line never triggers it, and the fork workflows sidestep the problem entirely by passing `framework_repo` and `framework_ref` instead of changing `.gitmodules`.
 
 **The Windows portable job on the 4.7 line** builds fine and then dies signing. It uploads to `s3://muse-sign`, a service only MuseScore holds credentials for, and unlike the macOS signing it never checks whether the secret is empty. Worse, it cannot be switched off from the caller: its condition reads
 
@@ -64,7 +64,7 @@ github.event_name != 'pull_request' &&
 (github.event_name != 'workflow_dispatch' || contains(inputs.platforms, 'windows_portable'))
 ```
 
-so under `push` the first branch of the or is already true and `platforms` is ignored. The 5.0 line tests the input itself and skips the job properly. The fork workflow for 4.7 therefore builds Windows only on `workflow_dispatch`, where the filter does apply, and its packaging step tolerates the missing artifact. This is one of the reasons the two workflow files are separate rather than shared.
+so under `push` the first branch of the or is already true and `platforms` is ignored. The 4.8 line tests the input itself and skips the job properly. The fork workflow for 4.7 therefore builds Windows only on `workflow_dispatch`, where the filter does apply, and its packaging step tolerates the missing artifact. This is one of the reasons the two workflow files are separate rather than shared.
 
 **`triage_issues` and `triage_prs`** act on labels and use `pull_request_target`. Both are repository guarded and do nothing on a fork.
 

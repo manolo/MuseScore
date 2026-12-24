@@ -2,7 +2,7 @@
 #
 # Rebuild an integration line from its manifest.
 #
-#   fork/rebuild.sh 5.0
+#   fork/rebuild.sh 4.8
 #   fork/rebuild.sh 4.7 --no-push-framework
 #
 # The line is always rebuilt from upstream, never updated in place: a pull
@@ -24,7 +24,7 @@ usage() {
     cat >&2 <<'EOF'
 usage: rebuild.sh <line> [options]
 
-  <line>                  5.0 or 4.7
+  <line>                  4.8 or 4.7
   --repo <path>           repository to work in (default: autodetected)
   --manifest <path>       manifest file (default: fork/<line>.yml)
   --brand <name>          stamp only this brand (default: all in the manifest)
@@ -428,7 +428,7 @@ fi
 step "Applying the fork overlay"
 if [ "$DRY_RUN" = 0 ]; then
     # Per line, not shared: the 4.7 reusable workflows accept none of the
-    # submodule override inputs the 5.0 ones do, so one file cannot serve both.
+    # submodule override inputs the 4.8 ones do, so one file cannot serve both.
     OVERLAY="$TOOLS_DIR/overlay/$LINE"
     if [ -d "$OVERLAY" ]; then
         ( cd "$OVERLAY" && find . -type f -print0 ) | while IFS= read -r -d '' f; do

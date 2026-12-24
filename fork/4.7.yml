@@ -5,7 +5,7 @@
 #
 # Integration line: 4.7
 #
-# The maintained 4.7 line. Unlike 5.0, most of its content does not exist
+# The maintained 4.7 line. Unlike 4.8, most of its content does not exist
 # as an upstream pull request: these are ports retro-adapted to the older API,
 # and several will never go upstream at all.
 #
@@ -106,10 +106,10 @@ components:
       which is the one place a conflict has to be resolved.
 
 api-notes:
-  # Differences that bite when porting 5.0 work down to this line. Whenever a
+  # Differences that bite when porting 4.8 work down to this line. Whenever a
   # port fails to build, look here before inventing a new adaptation.
   - symbol: Tuplet ownership
-    on-5.0: setOwnershipParent(measure)
+    on-4.8: setOwnershipParent(measure)
     on-4.7: setParent(measure)
     source: >
       Read it off the reader of each line, src/engraving/rw/read460/

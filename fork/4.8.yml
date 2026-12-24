@@ -4,7 +4,7 @@
 # a line by hand: the next rebuild would throw it away without saying so.
 # See CONVENTIONS.md.
 #
-# Integration line: 5.0
+# Integration line: 4.8
 #
 # Today's upstream main plus every open pull request of mine, rebuilt from
 # scratch by fork/rebuild.sh. Nothing here is maintained by hand.
@@ -12,7 +12,7 @@
 # When one of these pull requests is merged upstream, delete its entry and
 # rebuild: the change then arrives through the base instead.
 
-line: 5.0
+line: 4.8
 base: origin/main
 
 # The brands stamped onto this line. Each becomes a branch <line>-<brand>,
@@ -23,6 +23,10 @@ base: origin/main
 # listed here, and says why.
 brands:
   - plectrascore
+
+# Appended to the bundle identifier. Upstream main is 4.8 with the same
+# identifier as 4.7, and macOS cannot tell two installed apps apart without it.
+bundle_id_suffix: "48"
 
 # What the installer carries besides MuseScore itself. Each of these is taken
 # from where it is published, never from a working copy, and the version that
@@ -90,7 +94,7 @@ framework:
   upstream: origin/main
   # The branch the rebuild creates and pushes. CI fetches the pin from here,
   # so it must exist on the fork before a build can run.
-  branch: 5.0-framework
+  branch: 4.8-framework
   base: pin
   components:
     - name: layered articulation dynamics
@@ -138,7 +142,7 @@ framework:
       note: >
         Not a pull request. The framework half of fitting the floating mixer
         panel to its content: dock geometry and the title bar double click.
-        The QML half is in fork/5.0-ports.
+        The QML half is in fork/4.8-ports.
 
 components:
   - name: Encore importer
@@ -191,11 +195,11 @@ components:
       instrument's written key and note spelling, so a transposing part
       converted to a non-transposing one played at the written pitch.
 
-  - name: 5.0 ports and fork features
-    ref: fork/5.0-ports
+  - name: 4.8 ports and fork features
+    ref: fork/4.8-ports
     local: true
     note: >
-      What the 4.7 line carries and upstream main does not, ported to the 5.0
+      What the 4.7 line carries and upstream main does not, ported to the 4.8
       API: the mixer API and per part volume, the plugin API additions, the
       playback cursor toggle, lyricsWordSpacing, --style-parts, the tremolo
       gate (#31273) and channel, and the re-entrant tuning fix. Rebased onto
@@ -206,7 +210,7 @@ components:
     skip: >
       Cannot be merged. It edits soundmapping.h, a path that moved into the
       muse submodule, so the merge comes out as delete/modify. Its engraving
-      half is ported in fork/5.0-ports and its sound mapping half arrives with
+      half is ported in fork/4.8-ports and its sound mapping half arrives with
       framework PR #263.
 
 overlay:

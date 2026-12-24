@@ -9,7 +9,7 @@
 #   IF ${{ secrets.WIN_SIGN_S3_SECRET != 0 }} == true ( SET S_S=... ) ELSE ( SET S_S="''" )
 #
 # so package.bat sees a key, uploads the binaries to s3://muse-sign, which a
-# fork cannot reach, and the job fails with InvalidAccessKeyId. The 5.0 line
+# fork cannot reach, and the job fails with InvalidAccessKeyId. The 4.8 line
 # passes the secrets straight through and an empty one arrives as "", which
 # turns signing off with a warning. This makes the fallback "" here too.
 #
