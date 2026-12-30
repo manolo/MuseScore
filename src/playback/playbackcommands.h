@@ -241,6 +241,14 @@ struct TogglePanCommand {
     cprop_decl availabilities = Availability::All;
 };
 
+struct TogglePlaybackCursorCommand {
+    cprop_decl id = Command("command://playback/toggle-playback-cursor");
+    cprop_decl title = MnemonicString("playback", "Show playback cursor");
+    cprop_decl description = TranslatableString("playback", "Toggle the playback cursor");
+    cprop_decl decoration = Decoration(muse::ui::IconCode::Code::VERTICAL, Checkable::Yes);
+    cprop_decl availabilities = Availability::All;
+};
+
 struct ToggleCountInCommand {
     cprop_decl id = Command("command://playback/toggle-countin");
     cprop_decl title = MnemonicString("playback", "Enable count-in when playing");

@@ -894,10 +894,10 @@ bool NotationScene::isInited() const
     return view()->notation() != nullptr;
 }
 
-void NotationScene::onPlayingChanged(bool isPlaying)
+void NotationScene::onPlayingChanged(bool)
 {
     if (m_playbackCursorItem) {
-        m_playbackCursorItem->setVisible(isPlaying);
+        m_playbackCursorItem->setVisible(isPlaybackCursorShown());
     }
 }
 
@@ -989,7 +989,7 @@ void NotationScene::setPlaybackCursorItem(QQuickItem* cursor)
     m_playbackCursorItem = cursor;
 
     if (m_playbackCursorItem) {
-        m_playbackCursorItem->setVisible(isPlaying());
+        m_playbackCursorItem->setVisible(isPlaybackCursorShown());
         m_playbackCursorItem->setEnabled(false); // ignore mouse & keyboard events
         m_playbackCursorItem->setProperty("color", notationViewConfiguration()->playbackCursorColor().toQColor());
 

@@ -2403,6 +2403,12 @@ class Staff : public ScoreElement
     Q_PROPERTY(apiv1::Staff * primaryStaff READ primaryStaff)
     /// \deprecated Use Score.brackets() instead
     Q_PROPERTY(QQmlListProperty<apiv1::EngravingItem> brackets READ brackets)
+    /// Whether this staff is a tablature staff (at tick 0).
+    /// \since MuseScore 4.5
+    Q_PROPERTY(bool isTabStaff READ isTabStaffAtZero)
+    /// The number of linked staves (including this one).
+    /// \since MuseScore 4.5
+    Q_PROPERTY(int linkedStavesCount READ linkedStavesCount)
 
 public:
     /// \cond MS_INTERNAL
@@ -2418,7 +2424,8 @@ public:
     Staff* primaryStaff() { return wrap<Staff>(staff()->primaryStaff()); }
     QQmlListProperty<EngravingItem> brackets() { return bracketsProperty(this, staff()); }
     static QQmlListProperty<EngravingItem> bracketsProperty(QObject* obj, mu::engraving::Staff* staff);
-
+    bool isTabStaffAtZero() { return staff()->staffType(mu::engraving::Fraction(0, 1))->group() == mu::engraving::StaffGroup::TAB; }
+    int linkedStavesCount() { return static_cast<int>(staff()->staffList().size()); }
     /// \endcond
 
     /// The current clef type at a given tick in the score, one of
@@ -2525,6 +2532,11 @@ public:
     /// \param voice The voice number (0-3) to check.
     /// \since MuseScore 4.6
     Q_INVOKABLE bool isVoiceVisible(int voice);
+
+    /// Set whether the staff is visible.
+    /// \param visible Whether the staff should be visible.
+    /// \since MuseScore 4.6
+    Q_INVOKABLE void setShow(bool visible);
 };
 
 //---------------------------------------------------------

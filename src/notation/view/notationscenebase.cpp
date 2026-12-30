@@ -495,6 +495,16 @@ void NotationSceneBase::subscribeToPlayback()
     viewPlayback()->isPlayingChanged().onReceive(this, [this](bool) {
         updatePlayingState();
     });
+
+    notationConfiguration()->isPlaybackCursorVisibleChanged().onNotify(this, [this]() {
+        m_playbackCursor.setVisible(isPlaybackCursorShown());
+        onPlayingChanged(m_isPlaying);
+    });
+}
+
+bool NotationSceneBase::isPlaybackCursorShown() const
+{
+    return m_isPlaying && notationConfiguration()->isPlaybackCursorVisible();
 }
 
 void NotationSceneBase::updatePlayingState()
@@ -502,7 +512,7 @@ void NotationSceneBase::updatePlayingState()
     TRACEFUNC;
 
     m_isPlaying = viewPlayback() ? viewPlayback()->isPlaying() : false;
-    m_playbackCursor.setVisible(m_isPlaying);
+    m_playbackCursor.setVisible(isPlaybackCursorShown());
 
     m_autoScrollSuppressedUntil = TimePoint();
 

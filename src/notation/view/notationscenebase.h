@@ -197,6 +197,7 @@ protected:
 
     //! NOTE The playback is started or stopped
     virtual void onPlayingChanged(bool isPlaying);
+    bool isPlaybackCursorShown() const;
 
     //! NOTE The geometry of the cursor of the playback is changed. By default it redraws the view
     virtual void onPlaybackCursorChanged();

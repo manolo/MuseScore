@@ -23,11 +23,15 @@
 #include "part.h"
 
 #include "engraving/dom/harppedaldiagram.h"
+#include "engraving/dom/score.h"
 
 // api
 #include "apistructs.h"
 #include "elements.h"
 #include "instrument.h"
+#include "mixer.h"
+
+#include "log.h"
 
 using namespace mu::engraving::apiv1;
 
@@ -127,4 +131,39 @@ EngravingItem* Part::prevHarpDiagramFromTick(Fraction* tick)
 Fraction* Part::tickOfCurrentHarpDiagram(Fraction* tick)
 {
     return wrap(part()->currentHarpDiagramTick(tick->fraction()));
+}
+
+//---------------------------------------------------------
+//   Part::mixerChannel
+//---------------------------------------------------------
+
+MixerChannel* Part::mixerChannel()
+{
+    if (!part()) {
+        return m_mixerChannel;
+    }
+
+    // Keyed by part rather than by instrument, which can change under the part
+    const mu::engraving::ID partId = part()->id();
+    mu::engraving::InstrumentTrackId trackId;
+    trackId.partId = partId;
+    if (const mu::engraving::Instrument* instrument = part()->instrument()) {
+        trackId.instrumentId = instrument->id();
+    }
+
+    if (m_mixerChannel) {
+        m_mixerChannel->setInstrumentTrackId(trackId);
+        return m_mixerChannel;
+    }
+
+    if (MixerChannel::s_mixerChannelCache.contains(partId)) {
+        m_mixerChannel = MixerChannel::s_mixerChannelCache.value(partId);
+        m_mixerChannel->setInstrumentTrackId(trackId);
+        return m_mixerChannel;
+    }
+
+    // Owned by the cache, not by this wrapper, so it survives the plugin closing
+    m_mixerChannel = new MixerChannel(trackId, part()->score()->iocContext(), nullptr);
+    MixerChannel::s_mixerChannelCache.insert(partId, m_mixerChannel);
+    return m_mixerChannel;
 }

@@ -88,6 +88,9 @@ public:
     bool isAutomaticallyPanEnabled() const override;
     muse::async::Notification isAutomaticallyPanEnabledChanged() const override;
 
+    bool isPlaybackCursorVisible() const override;
+    muse::async::Notification isPlaybackCursorVisibleChanged() const override;
+
     bool isCountInEnabled() const override;
     muse::async::Notification isCountInEnabledChanged() const override;
 

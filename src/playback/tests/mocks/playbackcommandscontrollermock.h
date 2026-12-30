@@ -63,6 +63,9 @@ public:
     MOCK_METHOD(bool, isAutomaticallyPanEnabled, (), (const, override));
     MOCK_METHOD(muse::async::Notification, isAutomaticallyPanEnabledChanged, (), (const, override));
 
+    MOCK_METHOD(bool, isPlaybackCursorVisible, (), (const, override));
+    MOCK_METHOD(muse::async::Notification, isPlaybackCursorVisibleChanged, (), (const, override));
+
     MOCK_METHOD(bool, isCountInEnabled, (), (const, override));
     MOCK_METHOD(muse::async::Notification, isCountInEnabledChanged, (), (const, override));
 

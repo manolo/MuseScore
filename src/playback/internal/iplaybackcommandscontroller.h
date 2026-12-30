@@ -68,6 +68,9 @@ public:
     virtual bool isAutomaticallyPanEnabled() const = 0;
     virtual muse::async::Notification isAutomaticallyPanEnabledChanged() const = 0;
 
+    virtual bool isPlaybackCursorVisible() const = 0;
+    virtual muse::async::Notification isPlaybackCursorVisibleChanged() const = 0;
+
     virtual bool isCountInEnabled() const = 0;
     virtual muse::async::Notification isCountInEnabledChanged() const = 0;
 
