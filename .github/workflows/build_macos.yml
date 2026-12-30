@@ -71,7 +71,7 @@ env:
 
 jobs:
   macos_universal:
-    runs-on: xcode-27
+    runs-on: macos-26
     steps:
     - name: Clone repository
       uses: actions/checkout@v7

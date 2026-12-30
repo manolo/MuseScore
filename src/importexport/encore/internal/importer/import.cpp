@@ -251,7 +251,7 @@ static void mergeNonOverlappingVoices(MasterScore* score)
         score->deselectAll();
         score->select(first, SelectType::RANGE, si);
         score->select(last, SelectType::RANGE, si);
-        ImplodeExplode::implode(score);
+        ImplodeExplode::implode(score->transactionManager()->currentOrDummyTransaction(), score);
 
         // Re-attach any tremolo whose chord was moved into voice 1 (and so lost it).
         for (const auto& [tick, type] : tremolosByTick) {

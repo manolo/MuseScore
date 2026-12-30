@@ -1325,7 +1325,7 @@ TEST_F(Tst_Notes, grandstaff_staffwithin_fermata)
         for (Segment* seg = m->first(SegmentType::ChordRest); seg; seg = seg->next(SegmentType::ChordRest)) {
             for (EngravingItem* e : seg->annotations()) {
                 if (e->isFermata() && e->staffIdx() == static_cast<staff_idx_t>(staffIdx)) {
-                    symIds.push_back(toFermata(e)->symId());
+                    symIds.push_back(Fermata::symIdForFermataType(toFermata(e)->fermataType(), toFermata(e)->placeAbove()));
                 }
             }
         }

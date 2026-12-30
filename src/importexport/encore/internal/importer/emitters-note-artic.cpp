@@ -109,7 +109,7 @@ void applyNoteArticulations(BuildCtx& ctx, Note* note, Chord* chord, const EncNo
                 } else if (sid == SymId::fermataShortAbove || sid == SymId::fermataShortBelow) {
                     resolved = isAbove ? SymId::fermataShortAbove : SymId::fermataShortBelow;
                 }
-                ferm->setSymId(resolved);
+                ferm->setFermataType(Fermata::fermataTypeFromSymId(resolved));
                 ferm->setPlacement(isAbove ? PlacementV::ABOVE : PlacementV::BELOW);
                 ferm->setPropertyFlags(Pid::PLACEMENT, PropertyFlags::UNSTYLED);
                 chordSeg->add(ferm);
