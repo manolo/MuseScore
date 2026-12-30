@@ -18,7 +18,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>. 
 
-set(MUSE_APP_NAME_HUMAN_READABLE "MuseScore Studio")
+set(MUSE_APP_NAME_HUMAN_READABLE "PlectraScore")
 set(MUSE_APP_NAME_MACHINE_READABLE "MuseScore")
 
 set(MUSE_APP_VERSION_MAJOR "4")
@@ -33,7 +33,7 @@ if (NOT CMAKE_BUILD_NUMBER)
     set(CMAKE_BUILD_NUMBER "0")
 endif()
 
-set(MUSE_APP_GUI_IDENTIFIER org.musescore.${MUSE_APP_NAME_MACHINE_READABLE})
+set(MUSE_APP_GUI_IDENTIFIER org.musescore.${MUSE_APP_NAME_MACHINE_READABLE}48)
 
 set(MUSE_APP_UNSTABLE ON)
 set(MUSE_APP_IS_PRERELEASE ON)
